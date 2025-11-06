@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="{% static 'weather/style.css' %}">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Left: Search -->
+    <div class="option-container">
+        <h1>Weather Forecast</h1>
+        <form method="get">
+            <input type="text" name="city" placeholder="Enter city" value="{{ city|default:'' }}">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <!-- Right: Weather Card -->
+    <div class="card-container">
+        {% if city %}
+        <div class="card">
+
+            <!-- Today Section -->
+            <div class="icon-box">
+                <div class="big-icon">
+                    <img src="https://openweathermap.org/img/wn/{{ icon }}@2x.png" alt="Today's icon">
+                </div>
+                <div class="mini-boxes">
+                    <div class="box">🌡️ {{ feels_like_c }}°C</div>
+                    <div class="box">💧 {{ humidity }}%</div>
+                    <div class="box">🌬️ {{ wind_m_s }} m/s</div>
+                </div>
+            </div>
+
+            <strong class="headline">Today:</strong><br>
+            {{ today_min }}°C – {{ today_max }}°C
+
+            <h2>{{ city }}, {{ country }}</h2>
+            <p><span class="part1">☁️</span> <span class="part2">Condition: {{ description|title }}</span></p>
+
+            <hr/>
+
+            <!-- Tomorrow Section -->
+            {% if tomorrow_date %}
+            <div class="tomorrow">
+                <strong class="headline">Tomorrow:</strong><br>
+                {{ tomorrow_min }}°C – {{ tomorrow_max }}°C 
+
+                <img src="https://openweathermap.org/img/wn/{{ tomorrow_icon }}@2x.png" alt="Tomorrow icon">
+
+                <div class="mini-icons">
+                    <div class="mbox">🌡️ {{ tomorrow_min }}°C - {{ tomorrow_max }}°C</div>
+                    <div class="mbox">🌥️ {{ tomorrow_desc|title }}</div>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+        {% endif %}
+    </div>
+
+{% if ml_prediction %}
+<div class="ml-card">
+    <div class="ml-left">
+        <img src="https://cdn-icons-png.flaticon.com/512/1684/1684375.png" class="ml-illustration">
+    </div>
+    <div class="ml-right">
+        <h3>AI Temperature Prediction</h3>
+        <p>Expected temperature tomorrow:</p>
+        <h1>{{ ml_prediction }}°C</h1>
+    </div>
+</div>
+<!-- {% else %}
+<div class="ml-card loading">
+    <p>🔄 Machine Learning model is still learning from data…</p>
+</div>
+{% endif %} -->
+
+
+
+  </div>
+</body>
+</html>
+
